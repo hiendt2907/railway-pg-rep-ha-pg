@@ -1,0 +1,16 @@
+# pgpool config template
+listen_addresses = '*'
+port = 5432
+backend_hostname0 = '{{BACKEND0_HOST}}'
+backend_port0 = 5432
+backend_weight0 = 1
+# additional backends will be filled by entrypoint
+# enable load balancing (read/write split)
+load_balance_mode = on
+# health check
+health_check_period = 10
+health_check_timeout = 5
+health_check_user = 'repmgr'
+
+# replication mode and other safe defaults
+replication_mode = off

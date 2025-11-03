@@ -1,0 +1,75 @@
+# Cấu hình repmgr template
+# Các biến {{VAR}} sẽ được thay thế bởi entrypoint.sh
+
+# ID và tên node (duy nhất trong cluster)
+node_id={{NODE_ID}}
+node_name='{{NODE_NAME}}'
+
+# Connection string để kết nối đến node này
+conninfo='host={{NODE_NAME}} user=repmgr dbname=repmgr password={{REP_PASSWORD}}'
+
+# Sử dụng replication slots (khuyến nghị)
+use_replication_slots=1
+
+# Địa chỉ lắng nghe
+listen_addresses='*'
+
+# Thư mục data
+data_directory='/var/lib/postgresql/data'
+
+# ═══════════════════════════════════════
+# Automatic Failover Configuration
+# ═══════════════════════════════════════
+
+# Lệnh promote node standby thành primary
+promote_command='repmgr standby promote -f /etc/repmgr.conf'
+
+# Lệnh follow primary mới sau khi failover
+follow_command='repmgr standby follow -f /etc/repmgr.conf'
+
+# ═══════════════════════════════════════
+# Archive Configuration (TẮT)
+# ═══════════════════════════════════════
+
+# Tắt archive để tránh di chuyển dữ liệu ngoài ý muốn
+archive_mode=off
+archive_command=''
+
+# ═══════════════════════════════════════
+# Logging & Monitoring
+# ═══════════════════════════════════════
+
+# Mức độ log
+log_level=INFO
+
+# ═══════════════════════════════════════
+# Reconnection & Health Check
+# ═══════════════════════════════════════
+
+# Thời gian retry khi mất kết nối (giây)
+reconnect_attempts=6
+reconnect_interval=5
+
+# Health check timeout
+health_check_timeout=10
+health_check_retries=3
+health_check_interval=10
+
+# ═══════════════════════════════════════
+# Failover & Monitoring
+# ═══════════════════════════════════════
+
+# Enable monitoring (cho repmgrd daemon)
+failover=automatic
+priority=100
+
+# Thời gian chờ trước khi promote (giây)
+promote_delay=5
+
+# Monitor interval (giây)
+monitor_interval_secs=5
+
+# Số lần retry trước khi xem node là failed
+monitoring_health_check_interval=5
+monitoring_health_check_max_retries=3
+monitoring_health_check_timeout=10

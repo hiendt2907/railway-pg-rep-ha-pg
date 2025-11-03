@@ -1,0 +1,52 @@
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+*.out
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Secrets (KHÔNG commit passwords!)
+secrets/
+*.secret
+*.key
+*.pem
+.env
+.env.local
+
+# Backup files
+*.backup
+*.bak
+*.old
+
+# PostgreSQL
+*.conf
+!*.conf.template
+pg_wal/
+pg_xlog/
+base/
+global/
+pg_stat_tmp/
+
+# Railway
+.railway/
+
+# Docker
+.dockerignore
+
+# Personal notes
+NOTES.md
+TODO.txt

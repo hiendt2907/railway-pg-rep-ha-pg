@@ -1,0 +1,24 @@
+global
+  maxconn 2000
+  daemon
+
+defaults
+  mode tcp
+  timeout connect 10s
+  timeout client 1m
+  timeout server 1m
+
+# Frontend
+frontend postgres_front
+  bind *:5432
+  default_backend pgpool_backend
+
+# Backend pool of pgpool instances
+backend pgpool_backend
+  option tcp-check
+  balance roundrobin
+  # backends to be filled by entrypoint using PGPOOL_BACKENDS
+  server pgpool1 {{PGPOOL1}} check
+  server pgpool2 {{PGPOOL2}} check
+
+# health and fencing logic should be implemented in entrypoint

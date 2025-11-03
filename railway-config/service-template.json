@@ -1,0 +1,9 @@
+{
+  "name": "{{SERVICE_NAME}}",
+  "source": {
+    "type": "image",
+    "image": "{{DOCKER_IMAGE}}"
+  },
+  "variables": {{VARIABLES_JSON}},
+  "volumes": {{VOLUMES_JSON}}
+}
